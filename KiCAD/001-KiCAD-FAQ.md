@@ -1,5 +1,86 @@
 # KiCAD FAQ
 
+# How do I change the theme in FreeCAD 1.1.4?
+
+In FreeCAD 1.1.4, you can switch between built-in themes (Light, Dark, and Classic) or install community Preference Packs through the Addon Manager.
+
+### 1. Apply a Built-in Theme
+
+1. **Open Preferences:**
+In the top menu bar, select **Edit** → **Preferences** (on macOS, select **FreeCAD** → **Preferences**).
+*Verification:* The Preferences dialog window opens with a list of categories on the left sidebar.
+
+
+2. **Navigate to the Theme Dropdown:**
+Click **General** in the left sidebar, then ensure you are on the **General** tab at the top of the panel.
+*Verification:* You see the **Application** section containing the **Theme** dropdown menu.
+
+
+3. **Select and Apply Your Theme:**
+Open the **Theme** dropdown, choose your preferred option (**FreeCAD Light**, **FreeCAD Dark**, or **Classic**), and click **Apply** followed by **OK**.
+*Verification:* The interface colors, panels, and viewport background update to match your selected theme (restart FreeCAD if any toolbar icons or overlay panels still show the previous styling).
+
+
+---
+
+### 2. Install Additional Themes (Preference Packs)
+
+If you want more options—such as **Behave-dark**, **Dark-contrast**, or **OpenDark**—install them as Preference Packs:
+
+1. Go to **Tools** → **Addon Manager** in the top menu.
+2. Filter by **Preference Packs** (or search for a theme name in the search bar).
+3. Select a theme pack, click **Install**, and close the Addon Manager.
+4. Return to **Edit** → **Preferences** → **General** → **General**, where your newly installed theme will appear in the **Theme** dropdown (or under the **Preference Packs** list on the same page).
+
+### 3. Fine-Tune Individual UI Colors
+
+If a theme updates the toolbars but leaves your 3D viewport background or highlight colors unchanged:
+
+* **Viewport Background & Selection:** Go to **Edit** → **Preferences** → **Display** → **Colors** to adjust the 3D view background gradient and preselection/selection highlight colors.
+* **Advanced Stylesheets:** Go to **Edit** → **Preferences** → **Display** → **UI** to independently override the main **Style sheet** and **Overlay style sheet**.
+
+---
+
+# I have a untitled.kicad_sch in my project, how can I change the name of this file in KiCad 10?
+
+To rename `untitled.kicad_sch` in KiCad 10, close or save the file, rename it in your operating system's file manager, 
+and update any sheet reference in your project if it is a hierarchical sub-sheet. 
+
+[1] (https://forum.kicad.info/t/rename-a-project/38963), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.html)
+
+1. If `untitled.kicad_sch` is a sub-sheet (hierarchical sheet)
+
+- Close the schematic editor (or close the tab for untitled.kicad_sch and save your project).
+- Rename the file in your project folder using your file manager (e.g., from untitled.kicad_sch to power_supply.kicad_sch).
+- Open the root schematic in the KiCad Schematic Editor.
+- Select the sheet symbol that links to the old file, open its properties, and point its File name field to the newly renamed .kicad_sch file.
+- Save the schematic and project.
+
+2. If untitled.kicad_sch is meant to be your main project schematic
+
+KiCad projects typically name the main schematic after the `.kicad_pro` project file 
+(for example, `my_project.kicad_pro` pairs with `my_project.kicad_sch`). 
+
+[1] (https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html)
+
+- Close KiCad completely so no files are locked or overwritten.
+- In your file manager, delete or move `untitled.kicad_sch` if you do not need it, 
+or rename it to match your .kicad_pro file name if it contains your main design.
+
+- Reopen the .kicad_pro project in KiCad and verify that the schematic opens as expected. 
+
+[1] (https://forum.kicad.info/t/rename-a-project/38963), 
+[2] (https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html)
+
+For more details on project file naming and sheet structure, 
+see the KiCad 10 Getting Started Guide and KiCad 10 Schematic Editor Documentation. 
+
+[1] (https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.html)
+
+---
+
 # How do I know whether a label in KiCad is global or local?
 
 You can tell whether a label in KiCad is local or global by looking at its shape/symbol 
