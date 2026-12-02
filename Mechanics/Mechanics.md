@@ -9,7 +9,11 @@
 
 ---
 
+# The Gear Archive
+
 [How Did Machinists Make A Hole Without Drilling It AI The Gear Archive](https://www.youtube.com/watch?v=Bg0tXkLi3Us)  
+
+[250 Years Trying to Divide 360° Perfectly AI The Gear Archive](https://www.youtube.com/watch?v=Y6dqENGxGDw)  
 
 ---
 

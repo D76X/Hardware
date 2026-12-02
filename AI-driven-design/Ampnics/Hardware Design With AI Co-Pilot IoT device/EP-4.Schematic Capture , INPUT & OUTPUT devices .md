@@ -1,0 +1,1 @@
+[Hardware Design With AI Co-Pilot | EP-4 : Schematic Capture , INPUT & OUTPUT devices | Ampnics](https://www.youtube.com/watch?v=10bHpdWI50Y&list=PLxgq6Jtu7shR8w3cHLHZtZtIrhJVOUqG1&index=4&t=14s)
