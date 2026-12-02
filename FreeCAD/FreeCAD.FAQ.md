@@ -1,5 +1,56 @@
 # FreeCAD FAQ
 
+# How do I place a window on a wall in BIM FreeCAD 1.1.4?
+
+To place a window on a wall in the FreeCAD BIM workbench (version 1.1.4), 
+select the target wall, activate the Window tool, configure its preset 
+dimensions and sill height, and click on the wall to insert it and cut the opening. 
+
+[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
+[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), 
+[3] (https://wiki.freecad.org/Tutorial_for_open_windows)
+
+## Steps to Place a Window
+
+1. Select the wall (optional): 
+Click the wall where you want the window, or activate the Window tool directly 
+and hover over the target wall. 
+
+[1] (https://www.youtube.com/watch?v=XFr-zCIfAGM), 
+[2] (https://wiki.freecad.org/Manual:BIM_modeling)
+
+2. Open the Window tool: 
+Click the Window tool in the BIM workbench. 
+
+[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
+[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
+
+3. Set preset and sill height: 
+In the task panel, pick a window preset (such as a standard or multi-pane window), 
+set your dimensions, and enter the Sill height (distance from the floor/base to 
+the bottom of the window—typically 0.5 m to 1.5 m for windows). 
+
+> Note: 
+Sill height is set during initial creation from a preset. 
+
+[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
+[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), 
+[3] (https://wiki.freecad.org/Tutorial_for_open_windows)  
+
+4. Snap and click to place: 
+Turn on Draft snapping (such as Midpoint or Endpoint) to align along the wall's bottom edge or face, 
+then click to place the window and automatically generate the wall opening. [1] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), [2] (https://wiki.freecad.org/Tutorial_for_open_windows)
+
+Fine-Tuning Position and Depth
+
+• Adjusting placement: Select the window (or expand it in the Tree View to edit its underlying sketch/placement) and use the Move tool or edit its Placement / Position properties in the Data tab. [1] (https://www.youtube.com/watch?v=kS8eftDsvbU), [2] (https://www.youtube.com/watch?v=Yn_cVl1wlUc), [3] (https://wiki.freecad.org/Manual:BIM_modeling), [4] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
+• Setting wall recess (depth): Select the window and adjust its Offset value in the Data tab to shift it inward or outward relative to the wall face. [1] (https://www.youtube.com/watch?v=Yn_cVl1wlUc)
+For detailed walkthroughs, see the FreeCAD BIM Modeling Manual or the FreeCAD Custom Window & Door Placement Tutorial. [1] (https://wiki.freecad.org/Manual:BIM_modeling), [2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
+Here is a video showing a placement method for windows and doors in FreeCAD 1.1 and later:
+
+
+---
+
 # What is the difference between an assembly project and a BIM/Architecture project in FreeCAD?
 
 The core difference between an **Assembly project** and a **BIM/Architecture project** in FreeCAD comes down to **what you are building, how the objects interact, and the data standards used**. They target entirely different industries (Mechanical Engineering vs. Architecture, Engineering, & Construction).
