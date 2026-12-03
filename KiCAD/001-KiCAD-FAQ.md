@@ -1,43 +1,43 @@
 # KiCAD FAQ
 
-# How do I change the theme in FreeCAD 1.1.4?
-
-In FreeCAD 1.1.4, you can switch between built-in themes (Light, Dark, and Classic) or install community Preference Packs through the Addon Manager.
-
-### 1. Apply a Built-in Theme
-
-1. **Open Preferences:**
-In the top menu bar, select **Edit** → **Preferences** (on macOS, select **FreeCAD** → **Preferences**).
-*Verification:* The Preferences dialog window opens with a list of categories on the left sidebar.
 
 
-2. **Navigate to the Theme Dropdown:**
-Click **General** in the left sidebar, then ensure you are on the **General** tab at the top of the panel.
-*Verification:* You see the **Application** section containing the **Theme** dropdown menu.
+I have a KiCAD 10.0.8 project with three schematics. 
+However, I see that the annotations given to some of the resistors overlap. 
+For example, I have an R2 in schematic-1 and another R2 in schematic-2. 
+Have I done anything wrong?
+
+You have not done anything wrong by organizing your design across multiple schematics—KiCad 10 supports multiple top-level (flat) sheets alongside hierarchical subsheets. However, **having two components with the same reference designator (`R2` on two sheets) is a real conflict** that you need to resolve.
+
+### Why Duplicate References Are a Problem
+
+* **PCB and netlist collisions:** Reference designators identify components across the schematic and PCB layout. Two `R2` symbols cause ambiguous netlists, footprint collisions, or mislinked parts when updating the PCB.
+* **BOM and assembly errors:** Bills of materials and pick-and-place files rely on unique designators to count parts accurately and map silkscreen locations.
+* **Common causes:** Copying and pasting blocks or subsheets that already carry annotations, manually editing reference fields, or annotating sheets independently without resetting/re-numbering across the project.
+
+### How to Fix Duplicate Annotations in KiCad 10.0.8
+
+1. **Open the Annotation Tool:** Schematic Editor.
+In the Schematic Editor, select **Tools → Annotate Schematic…**.
+*Verification:* The **Annotate Schematic** dialog opens showing scope, numbering, and reset options.
 
 
-3. **Select and Apply Your Theme:**
-Open the **Theme** dropdown, choose your preferred option (**FreeCAD Light**, **FreeCAD Dark**, or **Classic**), and click **Apply** followed by **OK**.
-*Verification:* The interface colors, panels, and viewport background update to match your selected theme (restart FreeCAD if any toolbar icons or overlay panels still show the previous styling).
+2. **Choose Reset and Numbering Options:** Before annotating.
+Select the option to **reset existing annotations** within your target scope so conflicting references are cleared and reassigned cleanly (you can also set numbering rules such as sheet-based numbering if you want ranges like `100s` and `200s` per sheet).
+*Verification:* Your chosen scope and reset option are active in the dialog before you run annotation.
 
 
----
+3. **Run Annotation and Save Schematics:**
+Click **Annotate** (or **Apply**), then save all schematic sheets.
+*Verification:* Each resistor across your sheets now has a unique reference designator (for example, `R2` and `R15`, or `R102` and `R202`).
 
-### 2. Install Additional Themes (Preference Packs)
 
-If you want more options—such as **Behave-dark**, **Dark-contrast**, or **OpenDark**—install them as Preference Packs:
+4. **Run Electrical Rules Checker (ERC):** Final check.
+Select **Inspect → Electrical Rules Checker**, then click **Run ERC**.
+*Verification:* No duplicate reference designator errors appear in the ERC violation list.
 
-1. Go to **Tools** → **Addon Manager** in the top menu.
-2. Filter by **Preference Packs** (or search for a theme name in the search bar).
-3. Select a theme pack, click **Install**, and close the Addon Manager.
-4. Return to **Edit** → **Preferences** → **General** → **General**, where your newly installed theme will appear in the **Theme** dropdown (or under the **Preference Packs** list on the same page).
 
-### 3. Fine-Tune Individual UI Colors
-
-If a theme updates the toolbars but leaves your 3D viewport background or highlight colors unchanged:
-
-* **Viewport Background & Selection:** Go to **Edit** → **Preferences** → **Display** → **Colors** to adjust the 3D view background gradient and preselection/selection highlight colors.
-* **Advanced Stylesheets:** Go to **Edit** → **Preferences** → **Display** → **UI** to independently override the main **Style sheet** and **Overlay style sheet**.
+If your PCB layout is already started, run **Tools → Update PCB from Schematic** in the PCB Editor afterward and verify that footprints match their intended schematic symbols.
 
 ---
 

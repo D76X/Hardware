@@ -1,5 +1,7 @@
 # Eurocard
 
+[Kontron ECB/C8 Single Board Computer EuroCard Z80 [Italiano] retrolimber 2018](https://www.youtube.com/watch?v=X_juTiIeoKw)  
+
 ---
 
 # Eurocard Connectors - Gemini
