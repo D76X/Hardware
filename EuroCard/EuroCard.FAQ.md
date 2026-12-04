@@ -42,8 +42,15 @@ If you're ordering prototypes in Europe (including from Italy), European board h
 
 ---
 
-[Create a Stacked PCB Eurorack Project in EasyEDA - Part 1: Schematic Symbols and FootPrints Justin Ahrens](https://www.youtube.com/watch?v=r8xbLYvefbE)  
-
 [A Complete Guide to Eurocards - RS](https://uk.rs-online.com/web/content/product-knowledge/computing-networking/computer-hardware-components/eurocards-pcb-guide)  
 
 [ Topic: Eurocard Metrology Standards Rack Build  (Read 5806 times) - EEVblog® Electronics Community Forum](https://www.eevblog.com/forum/projects/eurocard-metrology-standards-rack-build/)  
+
+---
+
+[Create a Stacked PCB Eurorack Project in EasyEDA - Part 1: Schematic Symbols and FootPrints Justin Ahrens](https://www.youtube.com/watch?v=r8xbLYvefbE)  
+
+[292c Low Pass Gate](http://www.modular.fonik.de/pdf/LPG_em.pdf)  
+
+---
+
