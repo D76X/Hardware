@@ -1,6 +1,50 @@
 # KiCAD FAQ
 
 
+# Can I convert a non hierarchical schematic into a hierarchical schematic in KiCad 10.0.8?
+
+Yes, you can convert a non-hierarchical (flat) schematic into a hierarchical schematic 
+in KiCad 10.0.8. There isn't a single automatic "convert" button—you restructure it by 
+moving circuit sections into sub-sheets and wiring up sheet pins/hierarchical labels. 
+
+[1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), 
+[2] (https://electronics.stackexchange.com/questions/432444/moving-to-hierarchical-design), 
+[3] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), 
+[4] (https://www.aivon.com/blog/kicad-hub/kicad-10-adds-support-for-flat-schematic-structures/), 
+[5] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html)
+
+## How to restructure it into a hierarchy
+
+1. Back up your project first: 
+Copy your project folder so you have a clean fallback while reorganizing sheets and net connections.
+
+2. Add a hierarchical sheet symbol: 
+In your main (root) schematic, place a hierarchical sheet (`Place > Add Sheet`) and give it a filename (`.kicad_sch`) and sheet name. 
+
+[1] (https://www.aivon.com/blog/kicad-hub/kicad-10-adds-support-for-flat-schematic-structures/), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+
+3. Move components into the sub-sheet: 
+Cut or move the symbols, wires, and local labels for a functional block from 
+the main schematic and paste them inside the new sheet. 
+
+[1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), 
+[2] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html)
+
+4. Expose signals at the sheet boundary: Add hierarchical labels inside the sub-sheet for signals that need to leave or enter that block, then import them as sheet pins on the sheet symbol in the parent schematic. (Global labels still connect project-wide, while power symbols connect across sheets unless marked as local power symbols in KiCad 10.) [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), [3] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html), [4] (https://www.facebook.com/fb-answers/kicad-net-label-vs-global-labels/)
+
+5. Run ERC and update the PCB: Run Electrical Rules Check (ERC) to catch any broken or unintended net connections, then update your PCB from the schematic (F8 / Update PCB from Schematic) to keep footprint links intact. [1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+
+A few KiCad 10 details to keep in mind
+
+• Flat vs. hierarchical: KiCad 10 supports multiple top-level (flat) sheets as well as parent-child hierarchical sheets. Moving blocks into sub-sheets linked via sheet frames gives you true hierarchy (and lets you reuse a sub-sheet multiple times). [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), [3] (https://www.aivon.com/blog/kicad-hub/kicad-10-adds-support-for-flat-schematic-structures/)
+• PCB continuity: In a KiCad Forum thread, multiple users noted that keeping your schematic synced with the board and cutting/pasting parts cleanly helps avoid breaking existing PCB layout links. [1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288)
+• Local power symbols: If you reuse a sub-sheet or want power nets like GND or VCC to stay local rather than bridging across sheets automatically, KiCad 10 lets you mark power symbols as local. [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html)
+Check the KiCad 10 Schematic Editor documentation if you need exact menu paths or rules for hierarchical labels and sheet pins. [1] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+
+---
+
+# Reference designator conflics in top-level (flat) schematic sheets?
 
 I have a KiCAD 10.0.8 project with three schematics. 
 However, I see that the annotations given to some of the resistors overlap. 
