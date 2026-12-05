@@ -85,6 +85,67 @@ If your PCB layout is already started, run **Tools → Update PCB from Schematic
 
 ---
 
+# What are the advantages of hierarchical schematics in KiCad?
+
+Hierarchical schematics in KiCad let you split a large circuit into smaller, linked sub-sheets 
+(`SCH_SHEET` objects pointing to `.kicad_sch` files) connected through explicit hierarchical 
+labels and sheet pins, keeping complex designs clean, modular, and easier to reuse or maintain. 
+
+[1] (https://docs.kicad.org/7.0/en/eeschema/eeschema.html?googsrc=ai-uk), 
+[2] (https://docs.kicad.org/doxygen/understand_hierarchical_schematics.html?googsrc=ai-uk), 
+[3] (https://goforfab.com/blog/kicad-hierarchical-schematic?googsrc=ai-uk)
+
+## Key Advantages
+
+- Cleaner organization and readability: 
+Break a complex circuit into logical subsystems (like power supply, USB, or GPIO) instead 
+of cramming everything onto one giant sheet. 
+
+[1] (https://techexplorations.com/guides/kicad/high-speed-pcb-design/create-the-hierarchical-sheets/?googsrc=ai-uk), 
+[2] (https://goforfab.com/blog/kicad-hierarchical-schematic?googsrc=ai-uk)
+
+- Explicit signal boundaries: 
+Connections crossing between sheets use hierarchical labels and sheet pins rather than hidden global labels, 
+making it clear which nets enter or leave a block. 
+
+[1] (https://www.facebook.com/fb-answers/kicad-hierarchical-schematic-tutorial/?googsrc=ai-uk), 
+[2] (https://goforfab.com/blog/kicad-hierarchical-schematic?googsrc=ai-uk)
+
+- Circuit reuse within a project: 
+Point multiple sheet symbols to the same child schematic file for repeated blocks 
+(such as multiple identical channels or output stages), editing the shared block in one place. 
+
+[1] (https://docs.kicad.org/doxygen/understand_hierarchical_schematics.html?googsrc=ai-uk), 
+[2] (https://electronics.stackexchange.com/questions/432444/moving-to-hierarchical-design?googsrc=ai-uk), 
+[3] (https://embeddedcomputing.com/technology/analog-and-power/kicad-hierarchical-sheets-for-enhanced-schematics?googsrc=ai-uk), [4] (https://www.facebook.com/fb-answers/kicad-hierarchical-schematic-tutorial/?googsrc=ai-uk)
+
+- Reuse and version control across projects: 
+Because each sheet is its own `.kicad_sch` file, you can copy blocks into future boards 
+and track changes cleanly in version control. 
+
+[1] (https://docs.kicad.org/7.0/en/eeschema/eeschema.html?googsrc=ai-uk), 
+[2] (https://embeddedcomputing.com/technology/analog-and-power/kicad-hierarchical-sheets-for-enhanced-schematics?googsrc=ai-uk), [3] (https://medium.com/@flaviohenriquepereiraoliveira/best-practices-in-kicad-6-sheet-configuration-and-hierarchy-528bd2eb58d5?googsrc=ai-uk)
+
+- Easier debugging, teamwork, and layout: 
+Engineers can work on separate sub-circuits, test or troubleshoot blocks in isolation, 
+and map functional sheets to physical zones during PCB layout. 
+
+[1] (https://techexplorations.com/guides/kicad/high-speed-pcb-design/create-the-hierarchical-sheets/?googsrc=ai-uk)
+
+- Better printing: 
+Smaller, focused sheets are easier to read on paper without hunting across a massive single sheet. 
+
+[1] (https://medium.com/@flaviohenriquepereiraoliveira/best-practices-in-kicad-6-sheet-configuration-and-hierarchy-528bd2eb58d5?googsrc=ai-uk)
+
+## Common Usage Examples & Trade-offs
+
+• Typical setups: A top-level or main sheet wiring together subsystem sheets (power regulation, MCU/module interface, communication ports) or repeating identical channel blocks multiple times. [1] (https://techexplorations.com/guides/kicad/high-speed-pcb-design/create-the-hierarchical-sheets/?googsrc=ai-uk), [2] (https://medium.com/@flaviohenriquepereiraoliveira/best-practices-in-kicad-6-sheet-configuration-and-hierarchy-528bd2eb58d5?googsrc=ai-uk), [3] (https://www.facebook.com/fb-answers/kicad-hierarchical-schematic-tutorial/?googsrc=ai-uk)
+• When to keep it flat: Small, simple circuits often work better on a single flat sheet where everything is visible at once without clicking between pages. [1] (https://forum.kicad.info/t/hierarchical-or-flat-schematic-design-what-is-best-for-me-how-to-deal-with-multi-page-schematics/16477?googsrc=ai-uk), [2] (https://goforfab.com/blog/kicad-hierarchical-schematic?googsrc=ai-uk)
+• Watch-outs: According to several commenters on Electronics Stack Exchange, navigation can get confusing if the hierarchy grows haphazardly without a clear structure. Also, when multiple sheet symbols share the same underlying .kicad_sch file, changes to that file apply across all instances referencing it. [1] (https://electronics.stackexchange.com/questions/432444/moving-to-hierarchical-design?googsrc=ai-uk), [2] (https://docs.kicad.org/doxygen/understand_hierarchical_schematics.html?googsrc=ai-uk), [3] (https://embeddedcomputing.com/technology/analog-and-power/kicad-hierarchical-sheets-for-enhanced-schematics?googsrc=ai-uk)
+For details on how KiCad structures sheet and screen objects under the hood, see the KiCad Understanding Hierarchical Schematics documentation. [1] (https://docs.kicad.org/doxygen/understand_hierarchical_schematics.html?googsrc=ai-uk)
+
+---
+
 # I have a untitled.kicad_sch in my project, how can I change the name of this file in KiCad 10?
 
 To rename `untitled.kicad_sch` in KiCad 10, close or save the file, rename it in your operating system's file manager, 

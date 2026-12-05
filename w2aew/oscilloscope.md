@@ -1,8 +1,15 @@
 # Oscilloscope
 
-[Basics and Tutorials on Scopes by w2aew](https://www.youtube.com/playlist?list=PL746BF38BC2E068E0)  
+##  w2aew
 
+[Basics and Tutorials on Scopes by w2aew](https://www.youtube.com/playlist?list=PL746BF38BC2E068E0)  
 [#141: What is an Eye Pattern on an Oscilloscope - A Tutorial w2aew](https://www.youtube.com/watch?v=cL7QsELuv_M&t=18s)  
+
+---
+
+# How To Use an Oscilloscope by Keysight Labs
+
+[How To Use an Oscilloscope by Keysight Labs](https://www.youtube.com/playlist?list=PLzHyxysSubUkxy-NiTf-jgL-7Fmb2jVT1)
 
 ---
 
@@ -150,6 +157,8 @@ For hands-on walkthroughs, DigiKey covers eye diagram basics and Keysight detail
 [#141: What is an Eye Pattern on an Oscilloscope - A Tutorial w2aew](https://www.youtube.com/watch?v=cL7QsELuv_M&t=18s)  
 
 [What is an eye diagram? Texas Instruments](https://www.youtube.com/watch?v=tZiKRfH2yZ4)  
+
+[How to Set Up an Eye Diagram on an Oscilloscope - Scopes University - (S1E3) Keysight Labs](https://www.youtube.com/watch?v=mnugUjaMN70&t=1s)
 
 ---
 

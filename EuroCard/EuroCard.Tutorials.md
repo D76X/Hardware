@@ -11,7 +11,23 @@
 
 # Digicool Things
 
+[DigicoolThings - GitHub](https://github.com/DigicoolThings)  
+[DigicoolThings - GitHub - Minimalist Europe Card Bus (MECB)](https://github.com/DigicoolThings/MECB)  
+
+[Minimalist Europe Card Bus (MECB)](https://digicoolthings.com/minimalist-europe-card-bus-mecb/)  
+
+---
+
+# Background & Introduction
+
+[Minimalist Europe Card Bus (MECB) - Background & Introduction Digicool Things](https://www.youtube.com/watch?v=Jr8oUTZvGYI)  
+[Minimalist Europe Card Bus (MECB) – Background & Introduction](https://digicoolthings.com/minimalist-europe-card-bus-mecb-background-introduction/)   
+
+---
+
 [Minimalist Europe Card Bus (MECB) - Backplane Design & Build Digicool Things](https://www.youtube.com/watch?v=J1z4wKR9a8g&t=58s)  
+
+---
 
 [Minimalist Europe Card Bus (MECB) - 6809 or 6809E CPU Card - v2.2 Update! Digicool Things](https://www.youtube.com/watch?v=VZC_e5_Ol_8)  
 
