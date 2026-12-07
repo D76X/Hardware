@@ -1,3 +1,116 @@
+# What is the European Card Bus in ELectronics?
+
+The Europe Card Bus (commonly called `ECB or ECB-bus`) is a backplane computer 
+bus developed in `1977 by the German company Kontron` (and `formally specified in 1984`) primarily for `8-bit microprocessors` like the `Zilog Z80, Intel 8080, and Intel 8085`. 
+
+It uses `3U Eurocard circuit boards (100 mm × 160 mm)` plugged into a `19-inch rack` 
+chassis via `DIN 41612 connectors`. 
+
+[1] (https://en.wikipedia.org/wiki/Europe_Card_Bus), 
+[2] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html), 
+[3] (https://allpinouts.org/pinouts/connectors/buses/ecb-bus/)
+
+## Key Hardware & Signal Details
+
+- Connectors: 
+Originally used a `64-pin (2 × 32) DIN 41612` connector on rows "a" and "c" for `8-bit` operation, with an `extended 96-pin (3 × 32)` version adding a middle row for 
+`16-bit systems`. 
+
+[1] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html), 
+[2] (https://allpinouts.org/pinouts/connectors/buses/ecb-bus/)
+
+- Signals & Power: 
+
+    - Carries 8 data lines (D0–D7)`, 
+    - 16 address lines (A0–A15), 
+    - power rails (+5V, +12V, -12V, -5V, GND), and 
+    - Z80-style control/interrupt lines (such as MREQ, IORQ, RD, WR, BUSRQ, and priority daisy-chain signals IEI/IEO). 
+    
+[1] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html), 
+[2] (https://allpinouts.org/pinouts/connectors/buses/ecb-bus/)
+
+- Electrical traits: 
+
+    - Uses Schmitt trigger inputs, 
+    - a fan-out of 20 outputs, and 
+    - active bus termination is recommended. 
+    
+[1] (https://en.wikipedia.org/wiki/Europe_Card_Bus)
+
+- Compatibility: 
+Not compatible with `STEbus` or `VMEbus P2`. 
+
+[1] (https://en.wikipedia.org/wiki/Europe_Card_Bus), 
+[2] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html)
+
+## Synonyms & Related Names
+
+- ECB / ECB-bus
+- `MECB (Minimalist Europe Card Bus)`, a modern `hobbyist adaptation` for modular retro computer boards. 
+
+[1] (https://digicoolthings.com/minimalist-europe-card-bus-mecb-mc6809-or-hd6309-cpu-card/), [2] (https://github.com/DigicoolThings/MECB), 
+[3] (https://en.wikipedia.org/wiki/Europe_Card_Bus), 
+[4] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html)
+
+## Usage Examples
+
+- Industrial & 8-bit systems: 
+Built into rack-mounted 8-bit microprocessor systems using Z80, 8080, and 8085 families.
+
+- Retrocomputing & homebrew: 
+Used in vintage computer restoration and modern hobbyist builds
+—such as the `N8VEM project`, `Retrobrew Computer Group pinout expansions`, 
+and `Digicool Things Minimalist Europe Card Bus modular CPU, memory, and I/O cards`. 
+
+[1] (https://en.wikipedia.org/wiki/Europe_Card_Bus), 
+[2] (https://digicoolthings.com/minimalist-europe-card-bus-mecb-background-introduction/), 
+[3] (https://digicoolthings.com/minimalist-europe-card-bus-mecb-mc6809-or-hd6309-cpu-card/), [4] (https://allpinouts.org/pinouts/connectors/buses/ecb-bus/)
+
+---
+
+# What is The Europe Card Bus (ECB) 
+
+The Europe Card Bus (ECB) is a computer bus `standard developed in 1977 by Kontron`, 
+`designed primarily around 8-bit microprocessor` families like the `Zilog Z80`, 
+`Intel 8080`, and `Intel 8085`. 
+
+[1] (https://en.wikipedia.org/wiki/Europe_Card_Bus)
+
+## Key Hardware Specs
+
+- Board & Chassis: 
+Uses `3U Eurocard circuit boards (100 mm × 160 mm)` plugged into a backplane 
+inside a 19-inch rack chassis.
+
+- Connectors: 
+Uses `DIN 41612 connectors (0.1" pitch)`. The original specification 
+used `64 pins (rows a and c, with b tied to c)`, while later extensions 
+defined the middle b row for extra signals and `16-bit systems`.
+
+- Compatibility: 
+Not pin-compatible with STEbus or VMEbus P2 connectors.
+
+- Signal Details: 
+Features 
+
+ - `Schmitt trigger inputs`, a 
+ - `fan-out of 20 outputs`, and 
+ - active bus termination is recommended. 
+ 
+ [1] (https://en.wikipedia.org/wiki/Europe_Card_Bus), 
+ [2] (https://www.robkalmeijer.nl/techniek/computer/bus/ecb/index.html)
+
+## Modern & Hobbyist Use
+
+Today,`ECB is mostly kept alive by retro-computing communities` 
+(such as `Retrobrew Computer Group`) and homebrew builders working 
+with classic 8-bit CPUs and peripherals. 
+
+[1] (https://github.com/DigicoolThings/MECB), 
+[2] (https://en.wikipedia.org/wiki/Europe_Card_Bus)
+
+---
+
 # How to design a Eurocard PCB?
 
 To design a Eurocard PCB, start by locking in your mechanical dimensions typically: 
