@@ -18,9 +18,16 @@
 
 ---
 
-# Background & Introduction
+# 02 Minimalist Europe Card Bus (MECB) - Backplane Design & Build 
+
+[Minimalist Europe Card Bus (MECB) - Backplane Design & Build ](https://www.youtube.com/watch?v=J1z4wKR9a8g&list=PLbwpMhzwzS1p-EZU4xxuJOJ7mRKwVHG5B&index=2&t=26s)   
+
+---
+
+# 01 Background & Introduction 
 
 [Minimalist Europe Card Bus (MECB) - Background & Introduction Digicool Things](https://www.youtube.com/watch?v=Jr8oUTZvGYI)  
+
 [Minimalist Europe Card Bus (MECB) – Background & Introduction](https://digicoolthings.com/minimalist-europe-card-bus-mecb-background-introduction/)   
 
 ---

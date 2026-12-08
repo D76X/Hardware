@@ -1,7 +1,8 @@
 # What is the European Card Bus in ELectronics?
 
 The Europe Card Bus (commonly called `ECB or ECB-bus`) is a backplane computer 
-bus developed in `1977 by the German company Kontron` (and `formally specified in 1984`) primarily for `8-bit microprocessors` like the `Zilog Z80, Intel 8080, and Intel 8085`. 
+bus developed in `1977 by the German company Kontron` (and `formally specified in 1984`) 
+primarily for `8-bit microprocessors` like the `Zilog Z80, Intel 8080, and Intel 8085`. 
 
 It uses `3U Eurocard circuit boards (100 mm × 160 mm)` plugged into a `19-inch rack` 
 chassis via `DIN 41612 connectors`. 
