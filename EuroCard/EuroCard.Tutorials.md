@@ -18,6 +18,12 @@
 
 ---
 
+# 03 Minimalist Europe Card Bus (MECB) - Prototype Card Design & Build
+
+[Minimalist Europe Card Bus (MECB) - Prototype Card Design & Build](https://www.youtube.com/watch?v=B-L86o_3GJs&list=PLbwpMhzwzS1p-EZU4xxuJOJ7mRKwVHG5B&index=3)  
+
+---
+
 # 02 Minimalist Europe Card Bus (MECB) - Backplane Design & Build 
 
 [Minimalist Europe Card Bus (MECB) - Backplane Design & Build ](https://www.youtube.com/watch?v=J1z4wKR9a8g&list=PLbwpMhzwzS1p-EZU4xxuJOJ7mRKwVHG5B&index=2&t=26s)   
