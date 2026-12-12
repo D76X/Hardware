@@ -22,3 +22,7 @@
 [How a Machinist Made Metal Flat Without Anything Flat to Copy Mech Archive and 2 more](https://www.youtube.com/watch?v=HzOEsONVPmU)  
 
 ---
+
+[To Cut an Accurate Gear, You Need an Accurate Gear So How? AI - Inked Engineering](https://www.youtube.com/watch?v=E2VrihQJdHQ&t=12s)  
+
+---
