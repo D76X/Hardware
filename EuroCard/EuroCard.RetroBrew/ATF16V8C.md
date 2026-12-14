@@ -2,6 +2,8 @@
 
 [Minimalist Europe Card Bus (MECB) - Address Decode / Glue Logic ATF16V8 Digicool Things](https://www.youtube.com/watch?v=uYa6GE2J72A&list=PLbwpMhzwzS1p-EZU4xxuJOJ7mRKwVHG5B&index=4)  
 
+[High Performance Electrically-Erasable PLD](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf)  
+
 ---
 
 The ATF16V8C is a high-performance, electrically erasable Simple Programmable Logic Device (SPLD) 
@@ -76,5 +78,42 @@ Used for address decoding, glue logic replacement, state machines, and repairing
 
 [1] (https://support.microchip.com/s/article/GAL16V8-replacement), 
 [2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf), [3] (https://www.microchip.com/en-us/product/atf16v8c)
+
+---
+
+# What does a PLD device such as ATF16V8C do? What is it used for?
+
+A PLD (Programmable Logic Device) is an integrated circuit whose logic functions 
+can be programmed and reconfigured with software instead of hardwiring separate logic gates. 
+
+The ATF16V8C is a high-speed, 20-pin, electrically erasable flash PLD (a simple PLD, or SPLD) 
+with eight configurable macrocells and up to 5 ns pin-to-pin delay. 
+
+[1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), 
+[2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), 
+[3] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), 
+[4] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+
+## What It Does
+
+- Implements custom digital logic: 
+You write logic equations or state machines (often in languages like `CUPL` or `ABEL`) 
+and compile them into a programming file (such as `JEDEC`) loaded onto the chip. 
+
+[1] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), 
+[2] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), [3] (https://gzalo.com/en/articles/pld/?googsrc=ai-uk)
+
+- Reconfigures macrocells across modes: 
+Its eight macrocells can be set up for combinational logic, registered logic (using flip-flops), or input/output behavior, letting it emulate classic 20-pin PAL devices. [1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), [2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [3] (https://www.scribd.com/document/65934241/Datasheet-7?googsrc=ai-uk)
+• Retains configuration without power: Because it uses electrically erasable flash/EEPROM memory, it keeps its programmed logic when powered off and can be erased and reprogrammed (rated for 100 erase/write cycles and 20-year data retention). [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), [3] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk)
+
+What It Is Used For
+
+• Glue logic: Connecting different chips on a circuit board, such as handling address decoding, bus arbitration, or control signals. [1] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+• Replacing multiple fixed-logic chips: Consolidating several standard logic gates or flip-flops (like 74-series logic) into a single chip to save board space and simplify wiring. [1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+• Legacy PAL replacement and retro hardware: Acting as a drop-in or modern reprogrammable replacement for older 20-pin PAL/GAL logic devices in repairs, retro computing, and embedded control systems. [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), [3] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+• Simple state machines and timing/control logic: Managing small control sequences, interface timing, or custom I/O rules where a full FPGA or microcontroller is overkill. [1] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+You can check the ATF16V8C Microchip Technology product page or the ATF16V8C Microchip datasheet for full pinouts, timing specs, and supported packages. [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk)
+
 
 ---
