@@ -104,12 +104,39 @@ and compile them into a programming file (such as `JEDEC`) loaded onto the chip.
 [2] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), [3] (https://gzalo.com/en/articles/pld/?googsrc=ai-uk)
 
 - Reconfigures macrocells across modes: 
-Its eight macrocells can be set up for combinational logic, registered logic (using flip-flops), or input/output behavior, letting it emulate classic 20-pin PAL devices. [1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), [2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [3] (https://www.scribd.com/document/65934241/Datasheet-7?googsrc=ai-uk)
-• Retains configuration without power: Because it uses electrically erasable flash/EEPROM memory, it keeps its programmed logic when powered off and can be erased and reprogrammed (rated for 100 erase/write cycles and 20-year data retention). [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), [3] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk)
+Its eight macrocells can be set up for 
 
-What It Is Used For
+ 1. combinational logic, 
+ 2. registered logic (using flip-flops), or 
+ 3. input/output behavior, 
+ 
+letting it emulate classic 20-pin PAL devices. 
 
-• Glue logic: Connecting different chips on a circuit board, such as handling address decoding, bus arbitration, or control signals. [1] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+[1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), 
+[2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), 
+[3] (https://www.scribd.com/document/65934241/Datasheet-7?googsrc=ai-uk)
+
+- Retains configuration without power: 
+Because it uses electrically erasable flash/EEPROM memory, it keeps its programmed logic 
+when powered off and can be erased and reprogrammed (rated for 100 erase/write cycles and 
+20-year data retention). 
+
+[1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), 
+[2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), 
+[3] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk)
+
+## What It Is Used For
+
+- Glue logic: 
+Connecting different chips on a circuit board, such as 
+
+1. handling address decoding, 
+2. bus arbitration, or 
+3. control signals. 
+
+[1] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), 
+[2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+
 • Replacing multiple fixed-logic chips: Consolidating several standard logic gates or flip-flops (like 74-series logic) into a single chip to save board space and simplify wiring. [1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
 • Legacy PAL replacement and retro hardware: Acting as a drop-in or modern reprogrammable replacement for older 20-pin PAL/GAL logic devices in repairs, retro computing, and embedded control systems. [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), [3] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
 • Simple state machines and timing/control logic: Managing small control sequences, interface timing, or custom I/O rules where a full FPGA or microcontroller is overkill. [1] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
