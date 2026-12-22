@@ -48,7 +48,7 @@ außer einigen Bugs, die bereinigt worden sind. Außerdem bietet diese Version a
 
 ---
 
-# Stolz3D
+# Stolz3D / Systematic CAD - CAD mit System
 
 [FreeCAD 1.1 - GRUNDKURS 2026 - Stolz3D by Stolz3D | CAD done right](https://www.youtube.com/playlist?list=PLw48L7HmCgMI8V0vD4lAWlSNu3NQwjYrE)    
 
@@ -63,8 +63,6 @@ außer einigen Bugs, die bereinigt worden sind. Außerdem bietet diese Version a
 ---
 
 # Wortschatz
-
-
 
 > die Bezugsebene, die Bezugskante
 > in der Regel

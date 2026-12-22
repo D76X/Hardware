@@ -4,6 +4,8 @@
 
 [High Performance Electrically-Erasable PLD](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf)  
 
+[ATF16V8B: The Programmable IC! Let’s Create AND and OR Gates BMaker_elettronics](https://www.youtube.com/watch?v=MQdEL9jXxoU)  
+
 ---
 
 The ATF16V8C is a high-performance, electrically erasable Simple Programmable Logic Device (SPLD) 
@@ -12,7 +14,8 @@ originally developed by Atmel and now manufactured by Microchip Technology.
 It is a direct pin-to-pin and JEDEC fusemap replacement for standard 20-pin PAL and GAL16V8 logic chips. 
 
 [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf), 
-[2] (https://www.microchip.com/en-us/product/atf16v8c), [3] (https://support.microchip.com/s/article/GAL16V8-replacement)
+[2] (https://www.microchip.com/en-us/product/atf16v8c), 
+[3] (https://support.microchip.com/s/article/GAL16V8-replacement)
 
 ## Key Specifications
 
@@ -63,21 +66,27 @@ ATF16V8C-7SU	7.5 ns	SOIC	Industrial (-40°C to +85°C)
 (Specs sourced from the official Microchip ATF16V8C Datasheet.) 
 
 [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf), 
-[2] (https://www.microchip.com/en-us/product/atf16v8c), [3] (https://docs.rs-online.com/2471/0900766b80027b93.pdf)
+[2] (https://www.microchip.com/en-us/product/atf16v8c), 
+[3] (https://docs.rs-online.com/2471/0900766b80027b93.pdf)
 
 ## Programming & Use Cases
 
 - Development Tools. 
-Designs are typically written in WinCUPL or ABEL and compiled into a .JED (JEDEC) file.
+Designs are typically written in `WinCUPL` or `ABEL` and compiled into a `.JED (JEDEC)` file.
 
 - Hardware Programmers. 
-You can flash the chip using standard universal IC programmers such as the `XGecu TL866II Plus / T48` or Microchip-supported hardware.
+You can flash the chip using standard `universal IC programmers` such as the `XGecu TL866II Plus / T48` or Microchip-supported hardware.
 
-- Typical Applications. 
-Used for address decoding, glue logic replacement, state machines, and repairing or upgrading vintage computing hardware. 
+## Typical Applications. 
+
+1. address decoding, 
+2. glue logic replacement, 
+3. state machines, and 
+4. repairing or upgrading vintage computing hardware. 
 
 [1] (https://support.microchip.com/s/article/GAL16V8-replacement), 
-[2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf), [3] (https://www.microchip.com/en-us/product/atf16v8c)
+[2] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf), 
+[3] (https://www.microchip.com/en-us/product/atf16v8c)
 
 ---
 
@@ -137,10 +146,32 @@ Connecting different chips on a circuit board, such as
 [1] (https://en.wikipedia.org/wiki/Programmable_logic_device?googsrc=ai-uk), 
 [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
 
-• Replacing multiple fixed-logic chips: Consolidating several standard logic gates or flip-flops (like 74-series logic) into a single chip to save board space and simplify wiring. [1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
-• Legacy PAL replacement and retro hardware: Acting as a drop-in or modern reprogrammable replacement for older 20-pin PAL/GAL logic devices in repairs, retro computing, and embedded control systems. [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), [3] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
-• Simple state machines and timing/control logic: Managing small control sequences, interface timing, or custom I/O rules where a full FPGA or microcontroller is overkill. [1] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), [2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
-You can check the ATF16V8C Microchip Technology product page or the ATF16V8C Microchip datasheet for full pinouts, timing specs, and supported packages. [1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), [2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk)
+- Replacing multiple fixed-logic chips: 
+Consolidating several standard logic gates or flip-flops (like 74-series logic) into 
+a single chip to save board space and simplify wiring. 
 
+[1] (https://www.youtube.com/watch?v=Z2MBV_Ev2vo&googsrc=ai-uk), 
+[2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+
+- Legacy PAL replacement and retro hardware: 
+Acting as a drop-in or modern reprogrammable replacement for older 20-pin PAL/GAL logic devices 
+in repairs, retro computing, and embedded control systems. 
+
+[1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), 
+[2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk), 
+[3] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+
+- Simple state machines and timing/control logic: 
+Managing small control sequences, interface timing, or custom I/O rules where a full FPGA or 
+microcontroller is overkill. 
+
+[1] (https://www.kanda.com/cupl-pld-training.html?googsrc=ai-uk), 
+[2] (https://uk.rs-online.com/web/content/smart-advanced-technologies/ai-robotics/robotic-process-automation/programmable-logic-devices-introduction?googsrc=ai-uk)
+
+You can check the `ATF16V8C Microchip Technology` product page or 
+the `ATF16V8C Microchip datasheet` for full pinouts, timing specs, and supported packages. 
+
+[1] (https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-0425-PLD-ATF16V8C-Datasheet.pdf?googsrc=ai-uk), 
+[2] (https://www.microchip.com/en-us/product/atf16v8c?googsrc=ai-uk)
 
 ---

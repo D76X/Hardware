@@ -1,53 +1,91 @@
 # FreeCAD FAQ
 
-# How do I place a window on a wall in BIM FreeCAD 1.1.4?
+# In FreeCAD 1.1.4 I am in the sketcher workbench but I cannot see the grid
 
-To place a window on a wall in the FreeCAD BIM workbench (version 1.1.4), 
-select the target wall, activate the Window tool, configure its preset 
-dimensions and sill height, and click on the wall to insert it and cut the opening. 
+In FreeCAD 1.1, the grid toggle moved out of the old toolbar button and into the Sketch Edit section 
+of the Sketcher task panel—and turning it on in Preferences only affects new sketches, not ones you 
+already opened. 
 
-[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
-[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), 
-[3] (https://wiki.freecad.org/Tutorial_for_open_windows)
+[1] (https://forum.freecad.org/t/solved-sketcher-workbench-snap-to-grid-not-working-version-1-1-1/95131), 
+[2] (https://forum.freecad.org/viewtopic.php?t=104372), 
+[3] (https://wiki.freecad.org/Sketcher_Grid), 
+[4] (https://www.youtube.com/watch?v=6onhQYGA0nk)
 
-## Steps to Place a Window
+## Turn it on for the sketch you're in
 
-1. Select the wall (optional): 
-Click the wall where you want the window, or activate the Window tool directly 
-and hover over the target wall. 
+Look at the Sketcher Dialog panel (Tasks tab) 
 
-[1] (https://www.youtube.com/watch?v=XFr-zCIfAGM), 
-[2] (https://wiki.freecad.org/Manual:BIM_modeling)
+- while editing your sketch, 
 
-2. Open the Window tool: 
-Click the Window tool in the BIM workbench. 
+open the Sketch Edit menu/section, and enable the grid checkbox there 
+(see the FreeCAD Sketcher Dialog documentation for the exact layout).
 
-[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
-[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
+- If you're not actively in edit mode: 
+select the sketch in the Model tree and `set Show Grid to true in the Property View`. 
 
-3. Set preset and sill height: 
-In the task panel, pick a window preset (such as a standard or multi-pane window), 
-set your dimensions, and enter the Sill height (distance from the floor/base to 
-the bottom of the window—typically 0.5 m to 1.5 m for windows). 
+[1] (https://forum.freecad.org/viewtopic.php?t=104372), 
+[2] (https://forum.freecad.org/t/solved-sketcher-workbench-snap-to-grid-not-working-version-1-1-1/95131), 
+[3] (https://forum.freecad.org/viewtopic.php?t=5889), 
+[4] (https://wiki.freecad.org/Sketcher_Grid)
 
-> Note: 
-Sill height is set during initial creation from a preset. 
+## Make it stick for future sketches
 
-[1] (https://wiki.freecad.org/Manual:BIM_modeling), 
-[2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), 
-[3] (https://wiki.freecad.org/Tutorial_for_open_windows)  
+Go to `Edit → Preferences → Sketcher`, open the grid settings, turn on the grid option 
+(and check auto spacing if zooming makes the grid disappear or look tiny), then click Apply and OK.
 
-4. Snap and click to place: 
-Turn on Draft snapping (such as Midpoint or Endpoint) to align along the wall's bottom edge or face, 
-then click to place the window and automatically generate the wall opening. [1] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors), [2] (https://wiki.freecad.org/Tutorial_for_open_windows)
+Create a new sketch to verify—existing sketches won't retroactively pick up the preference. 
 
-Fine-Tuning Position and Depth
+[1] (https://forum.freecad.org/viewtopic.php?t=104372), 
+[2] (https://www.youtube.com/watch?v=6onhQYGA0nk), 
+[3] (https://www.youtube.com/watch?v=BmkFOQh2jY8)
 
-• Adjusting placement: Select the window (or expand it in the Tree View to edit its underlying sketch/placement) and use the Move tool or edit its Placement / Position properties in the Data tab. [1] (https://www.youtube.com/watch?v=kS8eftDsvbU), [2] (https://www.youtube.com/watch?v=Yn_cVl1wlUc), [3] (https://wiki.freecad.org/Manual:BIM_modeling), [4] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
-• Setting wall recess (depth): Select the window and adjust its Offset value in the Data tab to shift it inward or outward relative to the wall face. [1] (https://www.youtube.com/watch?v=Yn_cVl1wlUc)
-For detailed walkthroughs, see the FreeCAD BIM Modeling Manual or the FreeCAD Custom Window & Door Placement Tutorial. [1] (https://wiki.freecad.org/Manual:BIM_modeling), [2] (https://wiki.freecad.org/Tutorial_custom_placing_of_windows_and_doors)
-Here is a video showing a placement method for windows and doors in FreeCAD 1.1 and later:
+## Still blank?
 
+- Stale config from an older version: If you upgraded from 1.0 or earlier and grid/snap controls still act odd, conflicting preferences can get in the way; a clean profile/reinstall has cleared it up for some users in FreeCAD Forum thread 95131.
+
+• Draft grid mix-up: If you're thinking of the G, R working-plane grid, that belongs to the Draft/Arch side rather than Sketcher's own grid. [1] (https://forum.freecad.org/viewtopic.php?t=5889), [2] (https://forum.freecad.org/t/solved-sketcher-workbench-snap-to-grid-not-working-version-1-1-1/95131), [3] (https://forum.freecad.org/t/solved-drawing-grid-doesnt-appear/62820), [4] (https://github.com/FreeCAD/FreeCAD/issues/29927), [5] (https://wiki.freecad.org/Sketcher_Grid)
+
+
+---
+
+# How do I change the theme in FreeCAD 1.1.4?
+
+In FreeCAD 1.1.4, you can switch between built-in themes (Light, Dark, and Classic) or install community Preference Packs through the Addon Manager.
+
+### 1. Apply a Built-in Theme
+
+1. **Open Preferences:**
+In the top menu bar, select **Edit** → **Preferences** (on macOS, select **FreeCAD** → **Preferences**).
+*Verification:* The Preferences dialog window opens with a list of categories on the left sidebar.
+
+
+2. **Navigate to the Theme Dropdown:**
+Click **General** in the left sidebar, then ensure you are on the **General** tab at the top of the panel.
+*Verification:* You see the **Application** section containing the **Theme** dropdown menu.
+
+
+3. **Select and Apply Your Theme:**
+Open the **Theme** dropdown, choose your preferred option (**FreeCAD Light**, **FreeCAD Dark**, or **Classic**), and click **Apply** followed by **OK**.
+*Verification:* The interface colors, panels, and viewport background update to match your selected theme (restart FreeCAD if any toolbar icons or overlay panels still show the previous styling).
+
+
+---
+
+### 2. Install Additional Themes (Preference Packs)
+
+If you want more options—such as **Behave-dark**, **Dark-contrast**, or **OpenDark**—install them as Preference Packs:
+
+1. Go to **Tools** → **Addon Manager** in the top menu.
+2. Filter by **Preference Packs** (or search for a theme name in the search bar).
+3. Select a theme pack, click **Install**, and close the Addon Manager.
+4. Return to **Edit** → **Preferences** → **General** → **General**, where your newly installed theme will appear in the **Theme** dropdown (or under the **Preference Packs** list on the same page).
+
+### 3. Fine-Tune Individual UI Colors
+
+If a theme updates the toolbars but leaves your 3D viewport background or highlight colors unchanged:
+
+* **Viewport Background & Selection:** Go to **Edit** → **Preferences** → **Display** → **Colors** to adjust the 3D view background gradient and preselection/selection highlight colors.
+* **Advanced Stylesheets:** Go to **Edit** → **Preferences** → **Display** → **UI** to independently override the main **Style sheet** and **Overlay style sheet**.
 
 ---
 
