@@ -1,5 +1,56 @@
 # FreeCAD FAQ
 
+
+
+---
+
+# How do I disable the bluish background when I am in sketch mode in FreeCAD 1.1.4?
+
+To disable or change the bluish background in FreeCAD 1.1.4, adjust the global 3D viewport background or 
+disable the automatic grid/plane tinting inside the Sketcher preferences.
+
+## Option 1: Change the 3D Viewport Background (Most Common)
+
+FreeCAD uses a default blue-to-grey gradient across the 3D viewport, 
+including while editing a sketch. To replace it with a solid color or custom gradient: 
+
+[1] (https://forum.freecad.org/t/how-to-erase-de-back-color/535), 
+[2] (https://www.xsim.info/articles/FreeCAD/en-US/HowTo/Set-background-color.html)
+
+1. Open Edit → Preferences (or press Ctrl + ,).
+2. Select Display in the left sidebar, then open the Colors tab.
+3. Under Background color, switch from Linear gradient to Simple color (or customize the top/bottom gradient swatches).
+4. Click the color box next to it to pick your preferred solid shade (such as dark grey, black, or white).
+5. Click Apply and OK. 
+
+[1] (https://wiki.freecad.org/Preferences_Editor), 
+[2] (https://forum.freecad.org/t/how-to-erase-de-back-color/535), 
+[3] (https://www.xsim.info/articles/FreeCAD/en-US/HowTo/Set-background-color.html), 
+[4] (https://www.youtube.com/watch?v=qL2so3Sceb8)
+
+## Option 2: Disable the Sketcher Grid or Working Plane Visuals
+
+If you are referring to the bluish grid lines or plane overlay that appears specifically when entering sketch edit mode:
+
+1. Switch to the Sketcher or Part Design workbench first (Sketcher settings only appear in Preferences after the workbench has been loaded in your current session).
+2. Open Edit → Preferences → Sketcher.
+3. Go to the Grid tab and uncheck Show grid if you want the grid lines hidden by default.
+4. Go to the Appearance tab to customize or tone down specific Sketcher element colors if they clash with your new background. 
+
+[1] (https://wiki.freecad.org/Sketcher_Preferences), 
+[2] (https://wiki.freecad.org/Sketcher_Preferences/en)
+
+- Tip on contrast: 
+
+If you switch to a white or very light background, remember to update your default Sketcher line colors 
+under `Preferences → Sketcher → Appearance`, because default unconstrained geometry is white and will 
+blend into a light background. 
+
+[1] (https://forum.freecad.org/t/sketches-colors-conflict-with-background/71311), 
+[2] (https://wiki.freecad.org/Sketcher_Preferences)
+
+---
+
 # In FreeCAD 1.1.4 I am in the sketcher workbench but I cannot see the grid
 
 In FreeCAD 1.1, the grid toggle moved out of the old toolbar button and into the Sketch Edit section 
@@ -41,10 +92,19 @@ Create a new sketch to verify—existing sketches won't retroactively pick up th
 
 ## Still blank?
 
-- Stale config from an older version: If you upgraded from 1.0 or earlier and grid/snap controls still act odd, conflicting preferences can get in the way; a clean profile/reinstall has cleared it up for some users in FreeCAD Forum thread 95131.
+- Stale config from an older version: 
+If you upgraded from 1.0 or earlier and grid/snap controls still act odd, 
+conflicting preferences can get in the way; a clean profile/reinstall has 
+cleared it up for some users in FreeCAD Forum thread 95131.
 
-• Draft grid mix-up: If you're thinking of the G, R working-plane grid, that belongs to the Draft/Arch side rather than Sketcher's own grid. [1] (https://forum.freecad.org/viewtopic.php?t=5889), [2] (https://forum.freecad.org/t/solved-sketcher-workbench-snap-to-grid-not-working-version-1-1-1/95131), [3] (https://forum.freecad.org/t/solved-drawing-grid-doesnt-appear/62820), [4] (https://github.com/FreeCAD/FreeCAD/issues/29927), [5] (https://wiki.freecad.org/Sketcher_Grid)
+- Draft grid mix-up: 
+If you're thinking of the G, R working-plane grid, that belongs to the Draft/Arch 
+side rather than Sketcher's own grid. 
 
+[1] (https://forum.freecad.org/viewtopic.php?t=5889), 
+[2] (https://forum.freecad.org/t/solved-sketcher-workbench-snap-to-grid-not-working-version-1-1-1/95131), 
+[3] (https://forum.freecad.org/t/solved-drawing-grid-doesnt-appear/62820), 
+[4] (https://github.com/FreeCAD/FreeCAD/issues/29927), [5] (https://wiki.freecad.org/Sketcher_Grid)
 
 ---
 
