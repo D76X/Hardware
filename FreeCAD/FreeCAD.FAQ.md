@@ -1,6 +1,101 @@
 # FreeCAD FAQ
 
+# I have drawn a polyline in the Sketcher in FreeCAD 1.1.4 but the lines are not black, instead they are transparent, not visible. Why? How do I set the sketches to be drawn with black lines?
 
+> My answer:
+
+None of the suggestions made by Gemini Flash answer below worked in my case.
+
+I played around with FreeCAD and found the following worked for me in this case. 
+The default color of any `Unconstrained Geometry` in the Sketcher is `white`.
+
+1. `Edit -> Preferences -> Sketcher` 
+2. `Geometry -> Unconstrained Geometry: set color to black` 
+
+## Examplanation:
+
+The default background color was set to `Linear Gradient`.
+
+- `Edit -> Preferences -> Display -> Background Color` 
+
+The deafult Linear Gradient theme is a grayish-bluish shade.
+However, I like the background color to be white, therefore I set the background color
+to the value `Simple color` that uses `white` as its default.
+
+This causes the default `white` color of any `Unconstrained Geometry` in the Sketcher 
+ro blend in the newly selected `white` `Simple color` background.
+
+---
+
+> Gemini Flash answer:
+
+Your sketch lines are 
+
+- likely blending into the background because the default theme color matches your 3D view background, or 
+- the parent Body or Sketch is hidden in the model tree. 
+
+[1] (https://forum.freecad.org/t/sketch-lines-are-gone/32390)
+
+You can fix the visibility and change your sketch lines to black using the steps below.
+
+## How to Set Sketch Lines to Black
+
+To make your lines black both while editing and when viewing closed sketches, update your preferences:
+
+1. Open Preferences. Go to Edit → Preferences in the top menu bar (or FreeCAD → Settings on macOS).
+2. Navigate to Sketcher Colors. Select Sketcher in the left sidebar, then open the Colors (or Display) tab.
+3. Change Edit-Mode Geometry to Black. Under the geometry color settings, change the unconstrained Geometry color from white/light gray to black. (Optional: If you want fully constrained lines to remain black instead of turning green, change Fully constrained sketch to black as well.)
+4. Change Closed-Sketch Edges to Black. Scroll down to the Colors Outside Sketcher section and set Edge (and Vertex, if desired) to black.
+5. Apply and Restart. Click Apply and OK. Close and reopen your active sketch—or restart FreeCAD—for the new colors to take effect. 
+
+[1] (https://wiki.freecad.org/Sketcher_Preferences), 
+[2] (https://forum.freecad.org/t/sketch-lines-are-gone/32390), 
+[3] (https://forum.freecad.org/t/sketch-line-colour-help/35335), 
+[4] (https://www.youtube.com/watch?v=_iu6JkS19YE), 
+[5] (https://www.xsim.info/articles/FreeCAD/en-US/HowTo/Set-background-color.html)
+
+> Note: 
+
+If you have existing sketches that still show up in the old color, 
+select the sketch in the Model tree, go to the View tab in the Property editor below it, 
+set Auto Color to false, and change Line Color to black. 
+
+[1] (https://forum.freecad.org/viewtopic.php?style=3&t=99733), 
+[2] (https://wiki.freecad.org/Sketcher_Preferences), 
+[3] (https://forum.freecad.org/t/sketch-line-colour-help/35335)
+
+## Other Reasons Lines Look "Transparent" or Invisible
+
+If changing the color to black doesn't make the lines appear, check these three common causes in FreeCAD:
+
+- Hidden Parent Body: 
+
+If you are working in the Part Design workbench and the Body containing your sketch is toggled off, 
+everything inside it becomes invisible even while you are drawing. Select the Body in the Model tree 
+and press the Spacebar to make it visible. 
+
+[1] (https://forum.freecad.org/viewtopic.php?t=36562), 
+[2] (https://forum.freecad.org/t/sketch-lines-are-gone/32390)
+
+- Obstructed by 3D Geometry: 
+
+If your sketch is attached to the face of an existing 3D solid, the solid face can 
+sometimes mask your lines when looking straight on. Click the View Section icon in 
+the Sketcher toolbar to slice away geometry in front of the sketch plane, or slightly 
+rotate the 3D view to check if the lines are behind the face. 
+
+[1] (https://github.com/FreeCAD/FreeCAD/issues/29078), 
+[2] (https://forum.freecad.org/viewtopic.php?t=32135)
+
+- OpenGL / Graphics Driver Glitch: 
+
+On some systems, dashed or thin lines fail to render properly due to hardware acceleration. 
+If lines still vanish, try increasing the line width in `Edit → Preferences → Sketcher` or 
+enabling Use software OpenGL under `Edit → Preferences → Display → 3D View`. 
+
+[1] (https://forum.freecad.org/viewtopic.php?style=10&t=95213), 
+[2] (https://wiki.freecad.org/Sketcher_Preferences), 
+[3] (https://forum.freecad.org/t/construction-lines-disappear-in-sketcher-interface/96217)
 
 ---
 
