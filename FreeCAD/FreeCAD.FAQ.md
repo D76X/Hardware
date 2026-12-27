@@ -1,5 +1,38 @@
 # FreeCAD FAQ
 
+# What does the "Set focus on Length instead of X coordinate" setting do in FReeCAD 1.1.4?
+
+In FreeCAD's `Draft workbench`, `Set focus on Length instead of X coordinate` puts #
+the initial cursor/input focus in the Length box instead of the X coordinate box when 
+placing points, so you can point your cursor in a direction and type a distance right away. 
+
+[1] (https://wiki.freecad.org/Draft_Preferences), 
+[2] (https://www.youtube.com/watch?v=BwgQK1-i59c)
+
+## Where it lives & how it works
+
+- Location: 
+`Edit → Preferences → Draft (once the Draft workbench has been loaded in the session)` — see the FreeCAD Draft Preferences Documentation for the full list of options and in-command shortcuts.
+
+- Default vs. enabled: 
+By default, coordinate entry leans toward Cartesian coordinates (starting at X), whereas 
+enabling this favors polar-style "aim and type a distance" workflows.
+
+- Switching on the fly: 
+Even with it set one way, you can use the Draft Length in-command shortcut to toggle 
+focus between the X coordinate box and the Length box.
+
+- Gotchas: 
+Depending on the command (for example, some modify/move panels or axis-constrained snapping), 
+focus behavior can still vary slightly. 
+
+[1] (https://wiki.freecad.org/Draft_Preferences), 
+[2] (https://www.youtube.com/watch?v=BwgQK1-i59c), 
+[3] (https://forum.freecad.org/viewtopic.php?style=5&t=36136), 
+[4] (https://forum.freecad.org/viewtopic.php?t=60662)
+
+---
+
 # I have drawn a polyline in the Sketcher in FreeCAD 1.1.4 but the lines are not black, instead they are transparent, not visible. Why? How do I set the sketches to be drawn with black lines?
 
 > My answer:

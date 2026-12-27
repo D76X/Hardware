@@ -29,9 +29,42 @@
 # Wortschatz
 
 
+> Wie weit ist der Kreisbogen ausgespannt?
+
+[nachhinein](https://www.collinsdictionary.com/dictionary/german-english/nachhinein)
+> Im Nachhinein
+> rückblickend
+> über die Taste
+
+Man kann die Methode für die Erstellung eines Kreisbogens rückblickend über die Taste ändern.
+
+> nachträglich = später
+Man kann die Methode, mit der der Kreisbogen gezeichnet wird, 
+nachträglich mit dem Kreisbogenswerkzeug stellen.
+
+> das Zentrum eines Kreisbogens
+> der Winkel eines Kreisbogens
+> der Anfangspunkt eines Kreisbogens
+> sich nicht auf die selbe Linie setzen
+
+Es gibt zwei Möglichkeiten, wie ein Kreisbogen definiert werden kann.
+Die erste basiert auf drei Punkten, die sich nicht auf die selbe Linie 
+setzen, und die zweite besteht darin, dass man den Zentrum, den Anfangspunkt 
+und den Winkel des Kreisbogens stellt.
+
+> die Unterbestimmung und die Überbestimmung
+> im Gegenteil
+
+Unterbestimmung weiß an einer Skizze, wo noch Freiheitsgrade geben sind, die man bestimmen kann.
+Im Gegenteil, Überbestimmung heißt, dass es zu viele geometrische Einschränkungen gegeben sind.
+
+der [Kreisbogen](https://www.collinsdictionary.com/dictionary/german-english/kreisbogen)
+der [Kreis](https://www.collinsdictionary.com/dictionary/german-english/kreis)
+
+Ein Kreisbogen ist halt ein Teil von einem Kreis.
+
 [Gleichwertigkeit](https://www.collinsdictionary.com/dictionary/german-english/gleichwertigkeit)
 > eine Gleichwertigkeit setzen 
-
 
 [angleichen](https://www.collinsdictionary.com/dictionary/german-english/angleichen) [=align]
 > die Seiten angleichen
