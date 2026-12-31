@@ -1,5 +1,7 @@
 # FreeCAD FAQ
 
+---
+
 # What does the "Set focus on Length instead of X coordinate" setting do in FReeCAD 1.1.4?
 
 In FreeCAD's `Draft workbench`, `Set focus on Length instead of X coordinate` puts #

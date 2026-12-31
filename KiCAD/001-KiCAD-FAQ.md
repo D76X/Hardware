@@ -1,6 +1,121 @@
 # KiCAD FAQ
 
 
+## KiCad 10 auotmatic conversion of assigned footprints to the newly required LIB_ID format
+
+In KiCad 10 I get the following message, and I am not sure what to do: 
+
+"Some of the assigned footprints are legacy entries with no library names. Would you like KiCad to attempt to convert them to the new required LIB_ID format? (If you answer no, then these assignments will be cleared and you will need to re-assign them manually.)"
+
+If I choose yes, I then get the following message:
+
+"The following errors occurred attempting to convert the footprint assignments: 
+Component 'LS1' footprint 'MLT-8530_JHE' not found in any library.
+You will need to reassign them manually if you want them to be updated correctly 
+the next time you import the netlist in Pcbnew."
+
+## ANSWER by Gemini Flash
+
+Click Yes to let KiCad migrate everything it can, then manually re-assign 
+the footprint for LS1 — and back up your project folder first so you don't lose 
+the old `MLT-8530_JHE` name before you look it up.
+
+## What's actually happening
+
+Older KiCad projects (and some imported schematics) stored footprints as plain names 
+without a library prefix (`MLT-8530_JHE` instead of `SomeLib:MLT-8530_JHE`). 
+
+KiCad expects `LIBRARY:FOOTPRINT (LIB_ID)` format. 
+
+When you say `Yes`, KiCad searches your configured libraries to attach the right prefix; 
+for `LS1`, it couldn't find `MLT-8530_JHE` in any active library, so it left that one unresolved. 
+
+[1] (https://forum.kicad.info/t/footprint-connections-are-lost/31633)
+
+## Step-by-step fix
+
+1. Back up the project first: 
+Copy the project folder somewhere safe (or open the `.kicad_sch` in a text editor / search your files for `MLT-8530_JHE`) 
+so you keep the exact part string for reference.
+
+2. Check if the library is just missing from your tables:
+	
+    - If you have a local/project `.pretty` footprint folder or third-party library for that buzzer/speaker, 
+    add it in `Preferences → Manage Footprint Libraries (Global or Project-Specific)`.
+
+	- If you already have the footprint on the PCB (`.kicad_pcb`), open it in the PCB Editor and 
+    check what library/name `LS1` is actually using. 
+    
+    [1] (https://forum.kicad.info/t/footprint-connections-are-lost/31633), 
+    [2] (https://www.youtube.com/watch?v=iC3a5C4R820)
+
+3. Re-assign LS1's footprint:
+	
+    - In the Schematic Editor, double-click `LS1`, open the Footprint selector, and 
+    pick the matching footprint from a configured library (or a close equivalent buzzer/transducer 
+    footprint—double-check pin polarity and hole spacing against the datasheet).
+	
+    - Alternatively, run `Tools → Assign Footprints` and map LS1 there. 
+    
+    [1] (https://forum.kicad.info/t/manually-reassign-footprints-what-is-this/67723), 
+    [2] (https://www.youtube.com/watch?v=4IF88X0O5NI)
+
+4. Sync to the PCB & verify:
+	
+    - Update the PCB from the schematic (F8 / Update PCB from Schematic) and run Electrical Rules Check (ERC) 
+    and Design Rules Check (DRC)—especially if the footprint came from a third-party/external source, since 
+    pad/pin mismatches can sneak in. 
+    
+    [1] (https://forum.kicad.info/t/manually-reassign-footprints-what-is-this/67723)
+
+### If you can't find MLT-8530_JHE anywhere
+
+Look up the MLT-8530 transducer datasheet to confirm dimensions and pad layout, grab a KiCad footprint 
+from a trusted source (or draw one in the Footprint Editor), assign it to LS1, and verify the courtyard/drill
+holes against your board. 
+
+[1] (https://www.snapeda.com/kicad/),  
+[2] (https://forum.kicad.info/t/manually-reassign-footprints-what-is-this/67723),  
+[3] (https://www.youtube.com/watch?v=4IF88X0O5NI)  
+
+---
+
+## What does this error mean in KiCad 10? 
+
+```
+Error loading schematic '/home/d76x/KiCad/Projects/Zeen-AI-Plug/ZAP-010A/ZAP-010A-inputs-outputs-sheet-02.kicad_sch'. Expecting ''('' in '/home/d76x/KiCad/Projects/Zeen-AI-Plug/ZAP-010A/ZAP-010A-inputs-outputs-sheet-02.kicad_sch', line 3309, offset 1.
+```
+
+This error means the schematic file has a syntax error or corrupted S-expression structure at line 3309.
+
+KiCad `.kicad_sch` files are plain-text files written using S-expressions 
+(nested data structures enclosed in parentheses, like (wire ...) or (symbol ...)). 
+When KiCad reads the file, it expects every new block or element to start with an opening parenthesis 
+(. At line 3309, column 1, it encountered something unexpected—such as a stray character, a premature 
+closing parenthesis ), a git merge conflict marker (<<<<<<<), or a truncated line from a failed save.
+
+## How to fix it
+
+1. Back up the file first: Make a copy of ZAP-010A-inputs-outputs-sheet-02.kicad_sch before editing it.
+
+2. Open it in a text editor: Open the .kicad_sch file in a code editor that displays line numbers (like VS Code, Kate, Nano, or Vim).
+
+3. Inspect around line 3309: Jump to line 3309 and look at lines 3300 through the end of the file. 
+
+Common culprits include:
+
+	- Git merge conflicts: Look for <<<<<<<, =======, or >>>>>>> if you use version control.
+	- Extra or missing parentheses: A stray ) on line 3308 might have closed the entire (kicad_sch ...) root block early, causing KiCad to choke on whatever follows on line 3309.
+	- File truncation / corruption: If KiCad crashed or your drive ran out of space while saving, the file might cut off mid-line or contain garbage/null characters at the bottom.
+
+4. Restore from backup if needed: 
+
+If the file is heavily truncated at the bottom, check the project's -backups folder 
+(e.g., `/home/d76x/KiCad/Projects/Zeen-AI-Plug/ZAP-010A/ZAP-010A-backups/`) for an automatic zip archive saved 
+just before the corruption occurred.
+
+---
+
 # Can I convert a non hierarchical schematic into a hierarchical schematic in KiCad 10.0.8?
 
 Yes, you can convert a non-hierarchical (flat) schematic into a hierarchical schematic 
@@ -31,16 +146,41 @@ the main schematic and paste them inside the new sheet.
 [1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), 
 [2] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html)
 
-4. Expose signals at the sheet boundary: Add hierarchical labels inside the sub-sheet for signals that need to leave or enter that block, then import them as sheet pins on the sheet symbol in the parent schematic. (Global labels still connect project-wide, while power symbols connect across sheets unless marked as local power symbols in KiCad 10.) [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), [3] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html), [4] (https://www.facebook.com/fb-answers/kicad-net-label-vs-global-labels/)
+4. Expose signals at the sheet boundary: Add hierarchical labels inside the sub-sheet for signals that need to leave or enter that block, then import them as sheet pins on the sheet symbol in the parent schematic. (Global labels still connect project-wide, while power symbols connect across sheets unless marked as local power symbols in KiCad 10.) 
 
-5. Run ERC and update the PCB: Run Electrical Rules Check (ERC) to catch any broken or unintended net connections, then update your PCB from the schematic (F8 / Update PCB from Schematic) to keep footprint links intact. [1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+[1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), 
+[3] (http://audiodiwhy.blogspot.com/2026/05/kicad-10-blocks-and-hierarchical-sheets.html), 
+[4] (https://www.facebook.com/fb-answers/kicad-net-label-vs-global-labels/)
 
-A few KiCad 10 details to keep in mind
+5. Run ERC and update the PCB: Run Electrical Rules Check (ERC) to catch any broken or unintended net connections, then update your PCB from the schematic (F8 / Update PCB from Schematic) to keep footprint links intact. 
 
-• Flat vs. hierarchical: KiCad 10 supports multiple top-level (flat) sheets as well as parent-child hierarchical sheets. Moving blocks into sub-sheets linked via sheet frames gives you true hierarchy (and lets you reuse a sub-sheet multiple times). [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), [2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), [3] (https://www.aivon.com/blog/kicad-hub/kicad-10-adds-support-for-flat-schematic-structures/)
-• PCB continuity: In a KiCad Forum thread, multiple users noted that keeping your schematic synced with the board and cutting/pasting parts cleanly helps avoid breaking existing PCB layout links. [1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288)
-• Local power symbols: If you reuse a sub-sheet or want power nets like GND or VCC to stay local rather than bridging across sheets automatically, KiCad 10 lets you mark power symbols as local. [1] (https://docs.kicad.org/10.0/en/introduction/introduction.html)
-Check the KiCad 10 Schematic Editor documentation if you need exact menu paths or rules for hierarchical labels and sheet pins. [1] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+[1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
+
+## A few KiCad 10 details to keep in mind
+
+- Flat vs. hierarchical: 
+KiCad 10 supports multiple top-level (flat) sheets as well as parent-child hierarchical sheets. 
+Moving blocks into sub-sheets linked via sheet frames gives you true hierarchy (and lets you reuse a sub-sheet multiple times). 
+
+[1] (https://docs.kicad.org/10.0/en/introduction/introduction.html), 
+[2] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf), 
+[3] (https://www.aivon.com/blog/kicad-hub/kicad-10-adds-support-for-flat-schematic-structures/)
+
+- PCB continuity: 
+In a KiCad Forum thread, multiple users noted that keeping your schematic synced with the board and cutting/pasting parts cleanly helps avoid breaking existing PCB layout links. 
+
+[1] (https://forum.kicad.info/t/converting-existing-schematic-to-hierarchic-sheets/57288)
+
+- Local power symbols: 
+If you reuse a sub-sheet or want power nets like GND or VCC to stay local rather than bridging across sheets automatically, KiCad 10 lets you mark power symbols as local. 
+
+[1] (https://docs.kicad.org/10.0/en/introduction/introduction.html)
+
+Check the KiCad 10 Schematic Editor documentation if you need exact menu paths or rules for hierarchical labels and sheet pins. 
+
+[1] (https://docs.kicad.org/10.0/en/eeschema/eeschema.pdf)
 
 ---
 
